@@ -34,12 +34,7 @@ def test_product_price_setter_zero_or_negative(capsys):
 
 
 def test_new_product_no_duplicate():
-    product = Product.new_product({
-        "name": "Планшет",
-        "description": "10 дюймов",
-        "price": 25000.0,
-        "quantity": 3
-    })
+    product = Product.new_product({"name": "Планшет", "description": "10 дюймов", "price": 25000.0, "quantity": 3})
     assert product.name == "Планшет"
     assert product.price == 25000.0
     assert product.quantity == 3
@@ -48,8 +43,7 @@ def test_new_product_no_duplicate():
 def test_new_product_with_duplicate():
     existing = Product("Ноутбук", "Игровой", 80000.0, 2)
     result = Product.new_product(
-        {"name": "Ноутбук", "description": "Игровой", "price": 90000.0, "quantity": 3},
-        existing_products=[existing]
+        {"name": "Ноутбук", "description": "Игровой", "price": 90000.0, "quantity": 3}, existing_products=[existing]
     )
     assert result is existing
     assert existing.quantity == 5
