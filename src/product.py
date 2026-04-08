@@ -3,7 +3,7 @@ class Product:
 
     name: str
     description: str
-    __price: float  # приватный атрибут
+    __price: float
     quantity: int
 
     def __init__(self, name: str, description: str, price: float, quantity: int) -> None:
@@ -30,7 +30,6 @@ class Product:
             print("Цена не должна быть нулевая или отрицательная")
             return
 
-        # Доп. задание: проверка на понижение цены
         if new_price < self.__price:
             answer = input(f"Цена понижается с {self.__price} до {new_price}. Подтвердите (y/n): ")
             if answer.lower() != "y":
@@ -45,21 +44,29 @@ class Product:
         Класс-метод для создания продукта из словаря.
         Доп. задание: проверка дубликатов по имени.
         """
-        # Доп. задание: проверка на дубликаты
         if existing_products is not None:
             for existing in existing_products:
                 if existing.name.lower() == product_data["name"].lower():
-                    # Складываем количество
                     existing.quantity += product_data["quantity"]
-                    # Берём максимальную цену
                     if product_data["price"] > existing.price:
                         existing.price = product_data["price"]
                     return existing
 
-        # Если дубликата нет — создаём новый продукт
         return cls(
             name=product_data["name"],
             description=product_data["description"],
             price=product_data["price"],
             quantity=product_data["quantity"],
         )
+
+    def __str__(self) -> str:
+        """Строковое представление продукта."""
+        return f"{self.name}, {self.price} руб. Остаток: {self.quantity} шт."
+
+    def __add__(self, other: "Product") -> float:
+        """
+        Сложение двух продуктов: цена * количество.
+        """
+        if not isinstance(other, Product):
+            raise TypeError("Можно складывать только объекты Product")
+        return self.price * self.quantity + other.price * other.quantity

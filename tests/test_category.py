@@ -3,23 +3,16 @@ from src.product import Product
 
 
 def test_category_initialization():
-    """Тест корректности инициализации категории"""
     product1 = Product("Телефон", "Смартфон", 50000.0, 5)
     product2 = Product("Чехол", "Силиконовый", 1000.0, 20)
-    products_list = [product1, product2]
-
-    category = Category("Электроника", "Разные гаджеты", products_list)
-
+    category = Category("Электроника", "Разные гаджеты", [product1, product2])
     assert category.name == "Электроника"
     assert category.description == "Разные гаджеты"
-    # Через геттер проверяем (раньше был прямой доступ к products)
     assert "Телефон" in category.products
     assert "Чехол" in category.products
 
 
 def test_category_counters():
-    """Тест подсчета количества категорий и товаров"""
-    # Обнуляем счетчики перед тестом
     Category.category_count = 0
     Category.product_count = 0
 
@@ -31,15 +24,13 @@ def test_category_counters():
     category2 = Category("Одежда", "Мужская", [product3])
 
     assert Category.category_count == 2
-    assert Category.product_count == 3  # 2 + 1 товар
+    assert Category.product_count == 3
 
-    # Чтобы flake8 не ругался на неиспользуемые переменные, явно укажем, что они используются
     assert category1.name == "Компьютеры"
     assert category2.name == "Одежда"
 
 
 def test_add_product():
-    """Тест метода add_product"""
     Category.category_count = 0
     Category.product_count = 0
 
@@ -55,9 +46,30 @@ def test_add_product():
 
 
 def test_products_property_format():
-    """Тест формата вывода геттера products"""
     product1 = Product("Смартфон", "Новый", 50000.0, 10)
     category = Category("Гаджеты", "Разное", [product1])
 
     expected = "Смартфон, 50000.0 руб. Остаток: 10 шт."
     assert category.products == expected
+
+
+def test_category_str():
+    p1 = Product("Ноутбук", "Игровой", 80000, 3)
+    p2 = Product("Мышь", "Беспроводная", 2000, 15)
+    category = Category("Компьютеры", "Техника", [p1, p2])
+    # Общее количество: 3 + 15 = 18
+    assert str(category) == "Компьютеры, количество продуктов: 18 шт."
+
+
+def test_category_iterator():
+    p1 = Product("Ноутбук", "Игровой", 80000, 3)
+    p2 = Product("Мышь", "Беспроводная", 2000, 15)
+    category = Category("Компьютеры", "Техника", [p1, p2])
+
+    products_from_iter = []
+    for product in category:
+        products_from_iter.append(product)
+
+    assert len(products_from_iter) == 2
+    assert products_from_iter[0].name == "Ноутбук"
+    assert products_from_iter[1].name == "Мышь"
