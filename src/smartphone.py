@@ -13,7 +13,7 @@ class Smartphone(Product):
         efficiency: float,
         model: str,
         memory: int,
-        color: str
+        color: str,
     ) -> None:
         # Передаём ВСЕ аргументы в родительский класс
         super().__init__(name, description, price, quantity, efficiency, model, memory, color)

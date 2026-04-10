@@ -1,4 +1,5 @@
 import pytest
+
 from src.base_model import BaseModel
 from src.category import Category
 from src.product import Product

@@ -12,7 +12,7 @@ class LawnGrass(Product):
         quantity: int,
         country: str,
         germination_period: str,
-        color: str
+        color: str,
     ) -> None:
         # Передаём ВСЕ аргументы в родительский класс
         super().__init__(name, description, price, quantity, country, germination_period, color)

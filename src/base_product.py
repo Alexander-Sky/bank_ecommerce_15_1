@@ -4,9 +4,8 @@ from abc import ABC, abstractmethod
 class BaseProduct(ABC):
     """Абстрактный базовый класс для всех продуктов."""
 
-
     def __init__(self) -> None:
-        """Конструктор без аргументов (только для цепочки наследования)."""
+        """Конструктор без аргументов."""
         super().__init__()
 
     @abstractmethod
