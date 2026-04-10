@@ -1,6 +1,7 @@
 import pytest
-from src.product import Product
+
 from src.order import Order
+from src.product import Product
 
 
 def test_order_initialization():
@@ -21,6 +22,7 @@ def test_order_reduces_quantity():
     assert product.quantity == 5
 
     order = Order(product, 2)
+    assert order.quantity == 2  # ← добавили проверку
     assert product.quantity == 3
 
 
