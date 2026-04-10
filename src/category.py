@@ -1,24 +1,30 @@
+from src.base_model import BaseModel
 from src.product import Product
 
 
-class Category:
+class Category(BaseModel):
+    """Класс для представления категории товаров."""
+
     category_count: int = 0
     product_count: int = 0
 
-    name: str
-    description: str
-    __products: list[Product]
-
     def __init__(self, name: str, description: str, products: list[Product]) -> None:
-        self.name = name
-        self.description = description
+        self._name = name
+        self._description = description
         self.__products = products
 
         Category.category_count += 1
         Category.product_count += len(self.__products)
 
+    @property
+    def name(self) -> str:
+        return self._name
+
+    @property
+    def description(self) -> str:
+        return self._description
+
     def add_product(self, product: Product) -> None:
-        """Добавляет продукт только если он является экземпляром Product или его наследника."""
         if not isinstance(product, Product):
             raise TypeError("Можно добавлять только объекты Product или его наследников")
         self.__products.append(product)
