@@ -27,6 +27,8 @@ class Order(BaseModel):
         # Уменьшаем количество товара на складе
         product.quantity -= quantity
 
+        super().__init__()  # ← вызываем BaseModel.__init__
+
     @property
     def name(self) -> str:
         """Название заказа (совпадает с названием товара)."""
