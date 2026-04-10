@@ -16,6 +16,8 @@ class Category(BaseModel):
         Category.category_count += 1
         Category.product_count += len(self.__products)
 
+        super().__init__()  # ← вызываем BaseModel.__init__
+
     @property
     def name(self) -> str:
         return self._name
