@@ -1,7 +1,8 @@
 # E-commerce проект для банковских операций
 
 ## Описание
-Проект реализует базовую структуру интернет-магазина с классами `Product` и `Category` с использованием инкапсуляции, геттеров, сеттеров и класс-методов.
+Проект реализует иерархию классов интернет-магазина с использованием наследования, инкапсуляции,
+геттеров/сеттеров, магических методов, абстрактных классов, миксинов и множественного наследования.
 
 ---
 
@@ -13,44 +14,61 @@
 - Автоматический подсчёт количества категорий и товаров (атрибуты класса)
 - Тесты с покрытием 100%
 
-### Версия 14.2 (текущая)
+### Версия 14.2
 - Приватный атрибут `__products` в классе `Category` (инкапсуляция)
-- Метод `add_product()` для добавления товара в категорию с автоматическим увеличением счётчика товаров
-- Геттер `@property` для атрибута `products`, возвращающий строку с товарами в формате:  
-  `"Название продукта, X руб. Остаток: X шт.\n"`
-- Приватный атрибут `__price` в классе `Product`
-- Геттер и сеттер для цены с проверкой на положительное значение
-- **Дополнительно**: при попытке понизить цену запрашивается подтверждение пользователя (`y/n`)
-- Класс-метод `new_product()`, создающий продукт из словаря
-- **Дополнительно**: в `new_product()` реализована проверка дубликатов по имени — при совпадении количество складывается, выбирается максимальная цена
-- Тесты покрывают новую функциональность, общее покрытие — **92%**
+- Метод `add_product()` для добавления товара в категорию
+- Геттер `@property` для атрибута `products`
+- Приватный атрибут `__price` в классе `Product` с геттером и сеттером
+- Класс-метод `new_product()` с проверкой дубликатов
+
+### Версия 15.1
+- Магические методы `__str__` для `Product` и `Category`
+- Магический метод `__add__` для `Product`
+- Итератор `CategoryIterator` для перебора товаров категории
+
+### Версия 16.1
+- Наследование: классы `Smartphone` и `LawnGrass` от `Product`
+- Ограничение сложения: только одинаковые классы (`type()`)
+- Ограничение `add_product()`: проверка через `isinstance()`
+
+### Версия 16.2 (текущая)
+- **Абстрактный класс `BaseProduct`** — общий интерфейс для всех продуктов
+- **Абстрактный класс `BaseModel`** — общий интерфейс для сущностей с именем и описанием
+- **Класс-миксин `MixinLog`** — логирует создание объектов с **полным набором аргументов**
+- **Класс `Order`** — заказ на один товар с проверкой остатков
+- **Правильный MRO** — миксин первым в цепочке наследования `Product`
+- Тесты покрывают всю функциональность, общее покрытие — **93%**
 
 ---
 
 ## Структура проекта
 
-bank_ecommerce_14_2/
+bank_ecommerce_15_1/
 ├── src/
 │ ├── init.py
-│ ├── category.py # класс Category с инкапсуляцией
-│ └── product.py # класс Product с приватной ценой и classmethod
+│ ├── base_model.py # абстрактный BaseModel
+│ ├── base_product.py # абстрактный BaseProduct
+│ ├── mixin_log.py # миксин для логирования
+│ ├── product.py # Product (MixinLog, BaseProduct)
+│ ├── smartphone.py # Smartphone (наследник Product)
+│ ├── lawn_grass.py # LawnGrass (наследник Product)
+│ ├── category.py # Category (наследник BaseModel)
+│ └── order.py # Order (наследник BaseModel)
 ├── tests/
-│ ├── init.py
 │ ├── test_category.py
-│ └── test_product.py
-├── data/
-│ └── products.json # пример данных для загрузки
-├── main.py # демонстрация работы классов
-├── pyproject.toml
-├── poetry.lock
+│ ├── test_product.py
+│ ├── test_smartphone.py
+│ ├── test_lawn_grass.py
+│ ├── test_mixin_log.py
+│ └── test_order.py
 └── README.md
 
 ## Установка и запуск
 
 ```bash
 # Клонируем репозиторий
-git clone <url-репозитория>
-cd bank_ecommerce_14_2
+git clone https://github.com/Alexander-Sky/bank_ecommerce_15_1.git
+cd bank_ecommerce_15_1
 
 # Устанавливаем зависимости через poetry
 poetry install
@@ -62,6 +80,7 @@ poetry shell
 ### Запуск тестов и проверка качества кода
 
 bash
+
 # Линтеры и форматтеры
 isort .
 black .
@@ -77,40 +96,45 @@ pytest --cov=src --cov-report=html  # для детального отчёта �
 python
 
 from src.product import Product
+from src.smartphone import Smartphone
+from src.lawn_grass import LawnGrass
 from src.category import Category
+from src.order import Order
 
-# Создание продуктов
-product1 = Product("Смартфон", "Хороший телефон", 50000.0, 10)
-product2 = Product("Наушники", "Беспроводные", 3000.0, 25)
+# Создание продуктов (миксин автоматически выводит лог)
+product1 = Product("Ноутбук", "Мощный", 50000, 10)
+smartphone = Smartphone("iPhone 15", "512GB", 210000, 8, 98.2, "15", 512, "Gray")
+grass = LawnGrass("Трава", "Зелёная", 500, 20, "Россия", "7 дней", "Зелёный")
 
-# Создание категории
-category = Category("Электроника", "Гаджеты", [product1, product2])
+# Создание заказа
+order = Order(product1, 3)
+print(order)                    # Заказ: Ноутбук, 3 шт. на сумму 150000 руб.
+print(order.total_cost)         # 150000
 
-# Добавление нового продукта
-product3 = Product("Чехол", "Силиконовый", 1000.0, 50)
-category.add_product(product3)
+# Количество товара уменьшилось
+print(product1.quantity)        # 7
 
-# Просмотр товаров в категории (геттер)
-print(category.products)
-
-# Изменение цены с проверкой
-product1.price = 45000.0  # понижение — запросит подтверждение
-
-# Создание продукта через класс-метод из словаря
-new_product = Product.new_product({
-    "name": "Планшет",
-    "description": "10 дюймов",
-    "price": 25000.0,
-    "quantity": 8
-})
+# Категория с общим интерфейсом BaseModel
+category = Category("Электроника", "Гаджеты", [smartphone, grass])
+print(category.name)            # Электроника
+print(category)                 # Электроника, количество продуктов: 28 шт.
+    
 
 ### Результаты тестов
 
-src/__init__.py       0      0   100%
-src/category.py      19      0   100%
-src/product.py       30      4    87%   35-38
------------------------------------------------
-TOTAL                49      4    92%
+Name                  Stmts   Miss  Cover   Missing
+---------------------------------------------------
+src\__init__.py           0      0   100%
+src\base_model.py        15      3    80%   15, 21, 26
+src\base_product.py      14      3    79%   14, 20, 25
+src\category.py          46      1    98%   56
+src\lawn_grass.py         7      0   100%
+src\mixin_log.py          4      0   100%
+src\order.py             32      0   100%
+src\product.py           39      4    90%   31-34
+src\smartphone.py         8      0   100%
+---------------------------------------------------
+TOTAL                   165     11    93%
 
 
 ### Требования к окружению
@@ -118,3 +142,8 @@ TOTAL                49      4    92%
 Python 3.14+
 
 Poetry
+
+
+### Автор
+
+Alexander-Sky

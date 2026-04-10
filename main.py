@@ -1,43 +1,37 @@
 from src.category import Category
-from src.product import Product
+from src.lawn_grass import LawnGrass
+from src.smartphone import Smartphone
 
 if __name__ == "__main__":
-
-    product1 = Product("Samsung Galaxy S23 Ultra", "256GB, Серый цвет, 200MP камера", 180000.0, 5)
-    product2 = Product("Iphone 15", "512GB, Gray space", 210000.0, 8)
-    product3 = Product("Xiaomi Redmi Note 11", "1024GB, Синий", 31000.0, 14)
-
-    category1 = Category(
-        "Смартфоны",
-        "Смартфоны, как средство не только коммуникации, но и получения дополнительных функций для удобства жизни",
-        [product1, product2, product3],
+    smartphone1 = Smartphone(
+        "Samsung Galaxy S23 Ultra", "256GB, Серый цвет, 200MP камера", 180000.0, 5, 95.5, "S23 Ultra", 256, "Серый"
     )
+    smartphone2 = Smartphone("Iphone 15", "512GB, Gray space", 210000.0, 8, 98.2, "15", 512, "Gray space")
+    smartphone3 = Smartphone("Xiaomi Redmi Note 11", "1024GB, Синий", 31000.0, 14, 90.3, "Note 11", 1024, "Синий")
 
-    # Проверка геттера
-    print("=== Товары в категории Смартфоны ===")
-    print(category1.products)
+    grass1 = LawnGrass("Газонная трава", "Элитная трава для газона", 500.0, 20, "Россия", "7 дней", "Зеленый")
+    grass2 = LawnGrass("Газонная трава 2", "Выносливая трава", 450.0, 15, "США", "5 дней", "Темно-зеленый")
 
-    # Проверка add_product
-    product4 = Product('55" QLED 4K', "Фоновая подсветка", 123000.0, 7)
-    category2 = Category("Телевизоры", "Современный телевизор", [product4])
+    smartphone_sum = smartphone1 + smartphone2
+    grass_sum = grass1 + grass2
 
-    print("\n=== Товары в категории Телевизоры ===")
-    print(category2.products)
+    try:
+        invalid_sum = smartphone1 + grass1
+    except TypeError:
+        print("Возникла ошибка TypeError при попытке сложения")
+    else:
+        print("Не возникла ошибка TypeError при попытке сложения")
 
-    # Проверка сеттера цены
-    print("\n=== Проверка изменения цены ===")
-    print(f"Старая цена: {product1.price}")
-    product1.price = 170000.0  # понижение — запросит подтверждение
-    print(f"Новая цена: {product1.price}")
+    category_smartphones = Category("Смартфоны", "Высокотехнологичные смартфоны", [smartphone1, smartphone2])
+    category_grass = Category("Газонная трава", "Различные виды газонной травы", [grass1, grass2])
 
-    # Проверка new_product
-    print("\n=== Проверка new_product ===")
-    existing_products = [product1, product2, product3]
-    new_phone = Product.new_product(
-        {"name": "Samsung Galaxy S23 Ultra", "description": "256GB", "price": 190000.0, "quantity": 3},
-        existing_products=existing_products,
-    )
-    print(f"Товар: {new_phone.name}, цена: {new_phone.price}, количество: {new_phone.quantity}")
+    category_smartphones.add_product(smartphone3)
+    print(category_smartphones.products)
+    print(Category.product_count)
 
-    print(f"\nВсего категорий: {Category.category_count}")
-    print(f"Всего товаров: {Category.product_count}")
+    try:
+        category_smartphones.add_product("Not a product")
+    except TypeError:
+        print("Возникла ошибка TypeError при добавлении не продукта")
+    else:
+        print("Не возникла ошибка TypeError при добавлении не продукта")
