@@ -1,3 +1,5 @@
+import pytest
+
 from src.category import Category
 from src.product import Product
 
@@ -73,3 +75,9 @@ def test_category_iterator():
     assert len(products_from_iter) == 2
     assert products_from_iter[0].name == "Ноутбук"
     assert products_from_iter[1].name == "Мышь"
+
+
+def test_add_product_invalid_type():
+    category = Category("Тест", "Описание", [])
+    with pytest.raises(TypeError, match="Можно добавлять только объекты Product или его наследников"):
+        category.add_product("не продукт")
