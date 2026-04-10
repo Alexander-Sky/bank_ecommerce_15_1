@@ -1,8 +1,8 @@
 import pytest
-
+from src.base_model import BaseModel
+from src.base_product import BaseProduct
 from src.product import Product
 from src.smartphone import Smartphone
-from src.base_product import BaseProduct
 
 
 def test_product_initialization():
@@ -70,3 +70,8 @@ def test_base_product_is_abstract():
 def test_product_inherits_from_base():
     """Проверяем, что Product наследует BaseProduct."""
     assert issubclass(Product, BaseProduct)
+
+
+def test_product_inherits_from_base_model():
+    """Проверяем, что Product наследует BaseModel."""
+    assert issubclass(Product, BaseModel)
