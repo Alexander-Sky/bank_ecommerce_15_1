@@ -10,13 +10,13 @@ class Product(MixinLog, BaseProduct):  # ← Миксин ПЕРВЫЙ!
     __price: float
     quantity: int
 
-    def __init__(self, name: str, description: str, price: float, quantity: int) -> None:
+    def __init__(self, name: str, description: str, price: float, quantity: int, *args, **kwargs) -> None:
         self.name = name
         self.description = description
         self.__price = price
         self.quantity = quantity
-        # Вызываем следующий в цепочке (MixinLog.__init__)
-        super().__init__(name, description, price, quantity)
+        # Передаём все аргументы в миксин
+        super().__init__(name, description, price, quantity, *args, **kwargs)
 
     @property
     def price(self) -> float:
@@ -29,13 +29,13 @@ class Product(MixinLog, BaseProduct):  # ← Миксин ПЕРВЫЙ!
             return
         if new_price < self.__price:
             answer = input(f"Цена понижается с {self.__price} до {new_price}. Подтвердите (y/n): ")
-            if answer.lower() != 'y':
+            if answer.lower() != "y":
                 print("Изменение цены отменено")
                 return
         self.__price = new_price
 
     @classmethod
-    def new_product(cls, product_data: dict, existing_products: list = None) -> 'Product':
+    def new_product(cls, product_data: dict, existing_products: list = None) -> "Product":
         if existing_products is not None:
             for existing in existing_products:
                 if existing.name.lower() == product_data["name"].lower():
@@ -47,13 +47,13 @@ class Product(MixinLog, BaseProduct):  # ← Миксин ПЕРВЫЙ!
             name=product_data["name"],
             description=product_data["description"],
             price=product_data["price"],
-            quantity=product_data["quantity"]
+            quantity=product_data["quantity"],
         )
 
     def __str__(self) -> str:
         return f"{self.name}, {self.price} руб. Остаток: {self.quantity} шт."
 
-    def __add__(self, other: 'Product') -> float:
+    def __add__(self, other: "Product") -> float:
         if type(self) is not type(other):
             raise TypeError("Нельзя складывать товары разных классов")
         return self.price * self.quantity + other.price * other.quantity
