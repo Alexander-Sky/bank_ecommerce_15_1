@@ -1,5 +1,5 @@
 import pytest
-
+from src.base_model import BaseModel
 from src.category import Category
 from src.product import Product
 
@@ -81,3 +81,8 @@ def test_add_product_invalid_type():
     category = Category("Тест", "Описание", [])
     with pytest.raises(TypeError, match="Можно добавлять только объекты Product или его наследников"):
         category.add_product("не продукт")
+
+
+def test_category_inherits_from_base_model():
+    """Проверяем, что Category наследует BaseModel."""
+    assert issubclass(Category, BaseModel)
