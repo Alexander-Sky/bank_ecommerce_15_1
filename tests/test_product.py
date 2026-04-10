@@ -2,6 +2,7 @@ import pytest
 
 from src.product import Product
 from src.smartphone import Smartphone
+from src.base_product import BaseProduct
 
 
 def test_product_initialization():
@@ -59,3 +60,13 @@ def test_product_add_different_classes():
     s = Smartphone("iPhone", "", 200, 1, 95.5, "15", 256, "Gray")
     with pytest.raises(TypeError, match="Нельзя складывать товары разных классов"):
         _ = p + s
+
+
+def test_base_product_is_abstract():
+    """Проверяем, что BaseProduct — абстрактный класс."""
+    assert BaseProduct.__abstractmethods__ is not None
+
+
+def test_product_inherits_from_base():
+    """Проверяем, что Product наследует BaseProduct."""
+    assert issubclass(Product, BaseProduct)
